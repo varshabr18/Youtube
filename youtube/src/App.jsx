@@ -1,13 +1,42 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
-import heroImg from "./assets/hero.png";
 import "./App.css";
+import { Provider } from "react-redux";
+import { RouterProvider, createBrowserRouter } from "react-router-dom";
+
+import store from "./utils/store";
+import Header from "./components/Header";
+import Body from "./components/Body";
+import MainContainer from "./components/MainContainer";
+import WatchPage from "./components/WatchPage";
+
+const AppRouter = createBrowserRouter([
+  {
+    path: "/",
+    element: (
+      <>
+        <Header />
+        <Body />
+      </>
+    ),
+    children: [
+      {
+        index: true,
+        element: <MainContainer />,
+      },
+      {
+        path: "/watch",
+        element: <WatchPage />,
+      },
+      
+    ],
+  },
+]);
 
 function App() {
-  const [count, setCount] = useState(0);
-
-  return <div>hello</div>;
+  return (
+    <Provider store={store}>
+      <RouterProvider router={AppRouter} />
+    </Provider>
+  );
 }
 
 export default App;
