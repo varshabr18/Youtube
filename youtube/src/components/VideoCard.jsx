@@ -26,7 +26,7 @@ export const VideoCardEdit = (VideoCard) => {
 
     const hasM = video?.snippet?.title?.toLowerCase().includes("m");
     return (
-      <div style={hasM ? { border: "2px solid red" } : {}}>
+      <div>
         <VideoCard {...props} />
       </div>
     );

@@ -11,7 +11,7 @@ function VideoContainer() {
   const getVideos = async () => {
     const data = await fetch(YOUTUBE_API);
     const resp = await data.json();
-    console.log(resp.items);
+    //console.log(resp.items);
     setVideos(resp.items);
   };
 
